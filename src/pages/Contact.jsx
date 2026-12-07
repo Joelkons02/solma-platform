@@ -1,13 +1,17 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { FadeIn } from '../components/SectionVisuals';
+import { trackFormConversion } from '../googleAds';
 
 export default function Contact({ t }) {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [formStatus, setFormStatus] = useState('idle'); // 'idle' | 'submitting' | 'success'
+  const submissionPending = useRef(false);
 
   const handleFormSubmit = async (e) => {
     e.preventDefault();
+    if (submissionPending.current) return;
+    submissionPending.current = true;
     setFormStatus('submitting');
 
     try {
@@ -26,7 +30,8 @@ export default function Contact({ t }) {
         }),
       });
 
-      if (response.ok) {
+      if (response.ok && (await response.json())?.success === true) {
+        trackFormConversion();
         setFormStatus('success');
         setFormData({ name: '', email: '', message: '' });
       } else {
@@ -36,6 +41,8 @@ export default function Contact({ t }) {
     } catch (error) {
       setFormStatus('idle');
       alert(t.form_network_error);
+    } finally {
+      submissionPending.current = false;
     }
   };
 

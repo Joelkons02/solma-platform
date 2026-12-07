@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { translations } from '../translations';
 import { GrainOverlay } from './components/SectionVisuals';
@@ -8,6 +8,7 @@ import Governance from './pages/Governance';
 import Home from './pages/Home';
 import Mission from './pages/Mission';
 import Projects from './pages/Projects';
+import { trackFormConversion } from './googleAds';
 
 const pages = [
   { path: '/', label: 'nav_home', Component: Home },
@@ -242,9 +243,12 @@ export default function App() {
     preferredLanguage: 'English'
   });
   const [campaignFormStatus, setCampaignFormStatus] = useState('idle');
+  const campaignSubmissionPending = useRef(false);
 
   const handleCampaignSubmit = async (e) => {
     e.preventDefault();
+    if (campaignSubmissionPending.current) return;
+    campaignSubmissionPending.current = true;
     setCampaignFormStatus('submitting');
 
     try {
@@ -265,15 +269,10 @@ export default function App() {
         }),
       });
 
-      if (response.ok) {
+      if (response.ok && (await response.json())?.success === true) {
+        trackFormConversion();
         setCampaignFormStatus('success');
         setCampaignFormData({ name: '', email: '', phone: '', preferredLanguage: language === 'fr' ? 'Francais' : 'English' });
-
-        if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
-          window.gtag('event', 'conversion', {
-            send_to: 'AW-18358094035/N0qBCNLW1_wcENOR6bFE'
-          });
-        }
       } else {
         setCampaignFormStatus('idle');
         alert(t.form_routing_error);
@@ -281,6 +280,8 @@ export default function App() {
     } catch (error) {
       setCampaignFormStatus('idle');
       alert(t.form_network_error);
+    } finally {
+      campaignSubmissionPending.current = false;
     }
   };
 
@@ -352,7 +353,7 @@ export default function App() {
   }, [language]);
 
   const openCampaignModal = () => {
-    setCampaignFormStatus('idle');
+    if (!campaignSubmissionPending.current) setCampaignFormStatus('idle');
     setCampaignModalOpen(true);
     setMobileMenuOpen(false);
   };
