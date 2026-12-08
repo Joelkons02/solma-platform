@@ -265,7 +265,7 @@ export default function Projects({ t, setActiveModalId, videoIds }) {
                 phase: "Phase 1",
                 title: t?.phase1_title || "Assessment, Coordination & Technical Preparation",
                 status: t?.phase1_status || "Active Focus",
-                timeline: t?.phase1_time || "AUGUST / SEPTEMBER 2026",
+                timeline: t.phase1_time,
                 items: t?.phase1_items || ["environmental documentation", "drainage assessment", "technical consultations", "preliminary bridge planning", "mobility assessment", "institutional coordination", "administrative preparation", "operational structuring", "community engagement"],
                 style: "border-l-[3px] border-solmaBlue bg-warmOffWhite/40"
               },
@@ -273,7 +273,7 @@ export default function Projects({ t, setActiveModalId, videoIds }) {
                 phase: "Phase 2",
                 title: t?.phase2_title || "Rehabilitation Mobilization & Site Preparation",
                 status: t?.phase2_status || "Planned",
-                timeline: t?.phase2_time || "OCTOBER / NOVEMBER 2026",
+                timeline: t.phase2_time,
                 items: t?.phase2_items || ["environmental clearing coordination", "temporary mobility preparation", "municipal logistics coordination", "equipment preparation", "rehabilitation scheduling", "community mobilization support"],
                 style: "border-l-[3px] border-concreteGray bg-transparent"
               },
@@ -281,7 +281,7 @@ export default function Projects({ t, setActiveModalId, videoIds }) {
                 phase: "Phase 3",
                 title: t?.phase3_title || "Infrastructure Rehabilitation Execution",
                 status: t?.phase3_status || "Future Implementation",
-                timeline: t?.phase3_time || "DECEMBER 2026 / MARCH 2027",
+                timeline: t.phase3_time,
                 items: t?.phase3_items || ["bridge rehabilitation implementation", "roadway stabilization", "drainage rehabilitation", "erosion mitigation support", "safer mobility improvements"],
                 note: t?.phase3_note || "Technical implementation activities are expected to involve qualified construction and engineering coordination aligned with public infrastructure safety considerations.",
                 style: "border-l-[3px] border-concreteGray bg-transparent"
@@ -316,6 +316,7 @@ export default function Projects({ t, setActiveModalId, videoIds }) {
           </div>
 
           <FadeIn delay={0.3}>
+            <p className="mt-6 max-w-4xl text-sm italic leading-[1.7] text-textSecondary">{t.phases_timeline_note}</p>
             <div className="mt-12 p-6 bg-solmaBlue/5 border-l-2 border-solmaBlue text-sm text-deepCharcoal/90 max-w-4xl leading-[1.7] rounded-r-lg">
               <span className="font-bold uppercase tracking-wider text-[11px] block mb-2 text-solmaBlue">{t?.phases_donation_statement_label || "Donation Execution Statement:"}</span>
               {t?.phases_donation_statement_text || "SOLMA Foundation is currently focused on early-stage project preparation, documentation, technical coordination, and community mobilization to support long-term infrastructure rehabilitation efforts. Support contributions help sustain operational preparation activities and future implementation readiness."}

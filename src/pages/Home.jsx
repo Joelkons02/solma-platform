@@ -47,19 +47,19 @@ export default function Home({ t, detailPages, openCampaignModal, setActiveModal
         </div>
       </section>
 
-      {/* APRIL RAINS ALERT SECTION */}
+      {/* SEASONAL PREPAREDNESS */}
       <section className="py-20 md:py-24 bg-concreteGray/40 border-b border-concreteGray/70">
         <FadeIn className="max-w-4xl mx-auto px-6 text-center">
-          <span className="text-[11px] font-bold tracking-[0.15em] text-earthBrown uppercase block mb-4">{t?.seasonal_risk_label || "Seasonal Emergency Risk"}</span>
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-deepCharcoal mb-6">{t?.seasonal_risk_title || "April is only the beginning"}</h2>
+          <span className="text-[11px] font-bold tracking-[0.15em] text-earthBrown uppercase block mb-4">{t.seasonal_risk_label}</span>
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-deepCharcoal mb-6">{t.seasonal_risk_title}</h2>
           <p className="text-textSecondary text-base md:text-[18px] leading-[1.8] font-normal mb-8">
-            {t?.seasonal_risk_p1 || "These images were documented during April rain conditions. In Yaoundé, heavier seasonal rains can intensify flooding, drainage overflow, erosion, unsafe school access, road instability, and mobility challenges for residents, traders, students, pedestrians, and public transport routes."}
+            {t.seasonal_risk_p1}
           </p>
           <p className="text-textSecondary text-base md:text-[18px] leading-[1.8] font-normal mb-8">
-            {t?.seasonal_risk_p2 || "Without early rehabilitation planning, the September rainy period may place greater pressure on community infrastructure and daily movement across the area."}
+            {t.seasonal_risk_p2}
           </p>
           <p className="text-deepCharcoal font-semibold text-sm italic mb-8">
-            {t?.seasonal_risk_p3 || "Early support helps SOLMA move from documentation to technical preparation before conditions worsen."}
+            {t.seasonal_risk_p3}
           </p>
           <div className="h-[2px] w-16 bg-earthBrown/40 mx-auto" />
         </FadeIn>
